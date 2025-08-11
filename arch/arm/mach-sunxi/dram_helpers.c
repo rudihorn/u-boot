@@ -61,4 +61,12 @@ bool mctl_mem_matches(u32 offset)
 {
 	return mctl_mem_matches_base(offset, CFG_SYS_SDRAM_BASE);
 }
+
+/*
+ * Test if memory at offset matches memory at end of DRAM
+ */
+bool mctl_mem_matches_upto(u32 offset)
+{
+	return mctl_mem_matches_base(offset - sizeof(u32), CFG_SYS_SDRAM_BASE);
+}
 #endif

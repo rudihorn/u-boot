@@ -146,5 +146,13 @@ unsigned long mctl_calc_size(const struct dram_config *config)
 	u8 width = config->bus_full_width ? 4 : 2;
 
 	/* 8 banks */
-	return (1ULL << (config->cols + config->rows + 3)) * width * config->ranks;
+	unsigned long size = (1ULL << (config->cols + config->rows + 3)) * width * config->ranks;
+
+	/* some memory configurations such as 1.5GB rely on this to compute the correct size */
+	if (!mctl_mem_matches_upto(size)) {
+		size = (size * 3) / 4;
+		debug("capping memory at 0x%lx\n", size);
+	}
+
+  return size;
 }
